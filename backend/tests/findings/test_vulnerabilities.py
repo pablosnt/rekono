@@ -1,11 +1,7 @@
 from django.test import TestCase
 
-from executions.models import Execution
 from findings.enums import TransportProtocol, TriageStatus
 from findings.models import Port, Technology, Vulnerability
-from targets.enums import TargetType
-from targets.models import Target
-from tasks.models import Task
 from tests.findings.base import FindingTest
 from tests.framework import ApiTest
 from tests.framework.cases import ApiTestCase
