@@ -201,8 +201,7 @@ RUN apt update && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/EmailHarvester/requirements.txt && \
     # Clean uv cache, which keeps a copy of every installed package
     uv cache clean && \
-    # Update tooling resources. The parentheses keep "|| true" from also ignoring the
-    # failures of all the previous commands, which would hide a broken image
+    # Update tooling resources
     (searchsploit --update || true) && \
     # The exploits database is updated as root via Git, so the rootless user can't have write access
     # to it. Otherwise, it could tamper with the Git repository to get commands executed as root
