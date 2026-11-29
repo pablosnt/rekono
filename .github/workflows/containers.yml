@@ -26,48 +26,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [Backend, Frontend, Nginx, Worker]
+        name: [backend, frontend, nginx, worker]
         arch: [amd64, arm64]
-        include:
-          - name: Backend
-            dockerfile: docker/Dockerfile
-            image: rekono-backend
-            target: backend
-            sbom: true
-          - name: Frontend
-            dockerfile: docker/Dockerfile
-            image: rekono-frontend
-            target: frontend
-            sbom: true
-          - name: Nginx
-            dockerfile: docker/nginx/Dockerfile
-            image: rekono-nginx
-            target: null
-            sbom: true
-          - name: Worker
-            dockerfile: docker/Dockerfile
-            image: rekono-worker
-            target: worker
-            sbom: true
-            # Docker image is very large and we need some extra GB to complete the build
-            clean-disk: false
     name: Build ${{ matrix.name }} - ${{ matrix.arch }}
     defaults:
       run:
         shell: bash
-        working-directory: /mnt
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit
-
-      - name: Free disk space
-        if: ${{ matrix.clean-disk == true }}
-        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
-        with:
-          preinstalled-runtimes: true
-          swap-storage: true
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -96,11 +65,11 @@ jobs:
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
-          file: ${{ matrix.dockerfile }}
-          target: ${{ matrix.target }}
+          file: ${{ matrix.name == 'nginx' && 'docker/nginx/Dockerfile' || 'docker/Dockerfile' }}
+          target: ${{ matrix.name != 'nginx' && matrix.name || '' }}
           platforms: linux/${{ matrix.arch }}
-          outputs: type=image,"name=docker.io/${{ env.DOCKER_USER }}/${{ matrix.image }}",push-by-digest=true,name-canonical=true,push=true
-          sbom: ${{ matrix.sbom }}
+          outputs: type=image,"name=docker.io/${{ env.DOCKER_USER }}/rekono-${{ matrix.name }}",push-by-digest=true,name-canonical=true,push=true
+          sbom: true
           provenance: mode=max
           build-args: |
             LABEL_CREATED=${{ steps.metadata.outputs.date }}
@@ -133,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [Backend, Frontend, Nginx, Worker]
+        name: [backend, frontend, nginx, worker]
     defaults:
       run:
         shell: bash
@@ -164,7 +133,7 @@ jobs:
           NAME: ${{ matrix.name }}
           RELEASE_NAME: ${{ github.event.release.name }}
         run: |
-          IMAGE="docker.io/$DOCKER_USER/rekono-${NAME,,}"
+          IMAGE="docker.io/$DOCKER_USER/rekono-$NAME"
           TAGS=(-t "$IMAGE:unstable")
           if [ "$GITHUB_EVENT_NAME" = "release" ]; then
             TAGS+=(-t "$IMAGE:$RELEASE_NAME" -t "$IMAGE:latest")
@@ -190,15 +159,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: Backend
-            image: rekono-backend
-          - name: Frontend
-            image: rekono-frontend
-          - name: Nginx
-            image: rekono-nginx
-          - name: Worker
-            image: rekono-worker
+        name: [backend, frontend, nginx, worker]
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
@@ -213,7 +174,7 @@ jobs:
       - name: Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
-          image-ref: docker.io/${{ env.DOCKER_USER }}/${{ matrix.image }}:unstable
+          image-ref: docker.io/${{ env.DOCKER_USER }}/rekono-${{ matrix.name }}:unstable
           scanners: vuln
           format: json
           output: ${{ matrix.name }}-trivy.json
@@ -240,17 +201,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Backend
-            image: rekono-backend
+          - name: backend
             ignore: CIS-DI-0010
-          - name: Frontend
-            image: rekono-frontend
+          - name: frontend
             ignore: CIS-DI-0010
-          - name: Nginx
-            image: rekono-nginx
+          - name: nginx
             ignore: CIS-DI-0010
-          - name: Worker
-            image: rekono-worker
+          - name: worker
             # DKL-DI-0001: sudo required for runtime tool updates (nuclei/searchsploit) as non-root user
             ignore: CIS-DI-0010,DKL-DI-0001
     steps:
@@ -262,7 +219,7 @@ jobs:
       - name: Dockle
         uses: goodwithtech/dockle-action@e30e6af832aad6ea7dca2a248d31a85eab6dbd68
         with:
-          image: docker.io/${{ env.DOCKER_USER }}/${{ matrix.image }}:unstable
+          image: docker.io/${{ env.DOCKER_USER }}/rekono-${{ matrix.name }}:unstable
           format: json
           output: ${{ matrix.name }}-dockle.json
           exit-code: 1
