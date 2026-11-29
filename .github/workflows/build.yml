@@ -23,7 +23,7 @@ jobs:
             directory: email-templates
     name: ${{ matrix.name }}
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit

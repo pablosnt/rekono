@@ -10,6 +10,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'release' && 'release' || 'unstable' }}
+  cancel-in-progress: false
+
 env:
   DOCKER_USER: pablosnt
 
@@ -44,16 +48,16 @@ jobs:
             dockerfile: docker/Dockerfile
             image: rekono-worker
             target: worker
-            sbom: false
+            sbom: true
             # Docker image is very large and we need some extra GB to complete the build
             clean-disk: true
-    name: Build (${{ matrix.name }}, ${{ matrix.arch }})
+    name: Build ${{ matrix.name }} - ${{ matrix.arch }}
     defaults:
       run:
         shell: bash
         working-directory: /mnt
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit
@@ -70,16 +74,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Docker
-        uses: docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6
-        with:
-          daemon-config: |
-            {
-              "debug": true,
-              "features": {
-                "containerd-snapshotter": true
-              }
-            }
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Login to Docker Hub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
@@ -105,7 +101,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           outputs: type=image,"name=docker.io/${{ env.DOCKER_USER }}/${{ matrix.image }}",push-by-digest=true,name-canonical=true,push=true
           sbom: ${{ matrix.sbom }}
-          provenance: true
+          provenance: mode=max
           build-args: |
             LABEL_CREATED=${{ steps.metadata.outputs.date }}
             LABEL_VERSION=${{ github.event_name == 'release' && github.event.release.name || format('{0}-dev', steps.metadata.outputs.version) }}
@@ -142,7 +138,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit
@@ -173,16 +169,16 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "release" ]; then
             TAGS+=(-t "$IMAGE:$RELEASE_NAME" -t "$IMAGE:latest")
           fi
-          docker buildx imagetools create "${TAGS[@]}" $(printf "$IMAGE@sha256:%s " *)
+          docker buildx imagetools create --metadata-file "$RUNNER_TEMP/metadata.json" "${TAGS[@]}" $(printf "$IMAGE@sha256:%s " *)
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
-          echo "digest=$(docker buildx imagetools inspect "$IMAGE:unstable" --format '{{json .Manifest}}' | jq -r '.digest')" >> "$GITHUB_OUTPUT"
+          echo "digest=$(jq -r '."containerimage.descriptor".digest' "$RUNNER_TEMP/metadata.json")" >> "$GITHUB_OUTPUT"
 
       - name: Attest provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
         with:
           subject-name: ${{ steps.push.outputs.image }}
           subject-digest: ${{ steps.push.outputs.digest }}
-          push-to-registry: false
+          push-to-registry: true
 
   trivy:
     name: Trivy (${{ matrix.name }})
@@ -204,7 +200,7 @@ jobs:
           - name: Worker
             image: rekono-worker
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit
@@ -258,7 +254,7 @@ jobs:
             # DKL-DI-0001: sudo required for runtime tool updates (nuclei/searchsploit) as non-root user
             ignore: CIS-DI-0010,DKL-DI-0001
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           egress-policy: audit
