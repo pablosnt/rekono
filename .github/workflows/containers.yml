@@ -50,7 +50,7 @@ jobs:
             target: worker
             sbom: true
             # Docker image is very large and we need some extra GB to complete the build
-            clean-disk: true
+            clean-disk: false
     name: Build ${{ matrix.name }} - ${{ matrix.arch }}
     defaults:
       run:
