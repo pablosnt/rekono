@@ -28,7 +28,7 @@ jobs:
       matrix:
         name: [backend, frontend, nginx, worker]
         arch: [amd64, arm64]
-    name: Build ${{ matrix.name }} - ${{ matrix.arch }}
+    name: Build rekono-${{ matrix.name }} - ${{ matrix.arch }}
     defaults:
       run:
         shell: bash
@@ -92,7 +92,7 @@ jobs:
           retention-days: 1
 
   push:
-    name: Push (${{ matrix.name }})
+    name: Push rekono-${{ matrix.name }}
     needs: build
     runs-on: ubuntu-latest
     environment: docker-hub
@@ -150,7 +150,7 @@ jobs:
           push-to-registry: true
 
   trivy:
-    name: Trivy (${{ matrix.name }})
+    name: Trivy rekono-${{ matrix.name }}
     if: ${{ github.event_name != 'release' }}
     needs: push
     runs-on: ubuntu-latest
@@ -192,7 +192,7 @@ jobs:
           if-no-files-found: warn
 
   dockle:
-    name: Dockle (${{ matrix.name }})
+    name: Dockle rekono-${{ matrix.name }}
     if: ${{ github.event_name != 'release' }}
     needs: push
     runs-on: ubuntu-latest
