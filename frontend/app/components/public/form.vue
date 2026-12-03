@@ -1,7 +1,7 @@
 <template>
   <div>
     <UAuthForm
-      :schema="schema"
+      :schema="toRaw(schema)"
       :title="title"
       :description="description"
       :fields="fields"
