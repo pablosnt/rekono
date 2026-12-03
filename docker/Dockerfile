@@ -171,6 +171,10 @@ WORKDIR /code
 
 # Install hacking tools supported via apt
 RUN apt update && \
+    # Don't generate the snakeoil certificate of the ssl-cert package (required by metasploit-framework),
+    # since it's not used and it crashes when the arm64 image is built on amd64 using QEMU
+    dpkg-divert --local --rename --divert /usr/sbin/make-ssl-cert.real /usr/sbin/make-ssl-cert && \
+    ln -s /bin/true /usr/sbin/make-ssl-cert && \
     TOOLS="nmap theharvester nikto sslscan sslyze cmseek zaproxy exploitdb metasploit-framework joomscan gitleaks smbmap nuclei gobuster seclists dirb" && \
     apt install --yes --no-install-recommends $TOOLS $BACKEND_DEBIAN_DEPENDENCIES libcap2-bin git ca-certificates sudo binutils file && \
     # Finish any pending package configuration so dpkg is left in a clean state
@@ -198,7 +202,7 @@ RUN apt update && \
     # Clean uv cache, which keeps a copy of every installed package
     uv cache clean && \
     # Update tooling resources
-    searchsploit --update || true && \
+    (searchsploit --update || true) && \
     # The exploits database is updated as root via Git, so the rootless user can't have write access
     # to it. Otherwise, it could tamper with the Git repository to get commands executed as root
     chmod -R go-w /usr/share/exploitdb && \
