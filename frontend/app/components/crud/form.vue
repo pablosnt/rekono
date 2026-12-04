@@ -244,12 +244,12 @@ const formFields = computed(() => {
 });
 const formSchema = computed(() => {
   if (props.entity && props.config.editFormSchema) {
-    return props.config.editFormSchema;
+    return toRaw(props.config.editFormSchema);
   }
   if (!props.entity && props.config.createFormSchema) {
-    return props.config.createFormSchema;
+    return toRaw(props.config.createFormSchema);
   }
-  return props.config.formSchema;
+  return toRaw(props.config.formSchema);
 });
 const formData = ref<Record<string, unknown>>({});
 

@@ -375,10 +375,11 @@ class BaseCveProvider(BaseIntegration):
                 Severity.MEDIUM,
             )
             finding.cvss_base_score = data.cvss_base_score
-        finding.cvss_vector = data.cvss_vector
-        finding.cvss_version = data.cvss_version
-        finding.epss_score = data.epss_score
-        finding.epss_percentile = data.epss_percentile
+            finding.cvss_vector = data.cvss_vector
+            finding.cvss_version = data.cvss_version
+        if data.epss_score or data.epss_percentile:
+            finding.epss_score = data.epss_score
+            finding.epss_percentile = data.epss_percentile
         finding.reference = data.reference
         finding.euvd_id = data.euvd_id
         finding.ghsa_id = data.ghsa_id

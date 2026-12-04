@@ -25,7 +25,7 @@ RUN PNPM_VERSION=$(node -p "require('./package.json').packageManager.split('@')[
     node scripts/unescape-django-tags.mjs /templates/dist
 
 
-FROM ghcr.io/astral-sh/uv:python3.13-trixie-slim AS build-backend
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS build-backend
 
 ARG BACKEND_DEBIAN_DEPENDENCIES
 
@@ -171,6 +171,10 @@ WORKDIR /code
 
 # Install hacking tools supported via apt
 RUN apt update && \
+    # Don't generate the snakeoil certificate of the ssl-cert package (required by metasploit-framework),
+    # since it's not used and it crashes when the arm64 image is built on amd64 using QEMU
+    dpkg-divert --local --rename --divert /usr/sbin/make-ssl-cert.real /usr/sbin/make-ssl-cert && \
+    ln -s /bin/true /usr/sbin/make-ssl-cert && \
     TOOLS="nmap theharvester nikto sslscan sslyze cmseek zaproxy exploitdb metasploit-framework joomscan gitleaks smbmap nuclei gobuster seclists dirb" && \
     apt install --yes --no-install-recommends $TOOLS $BACKEND_DEBIAN_DEPENDENCIES libcap2-bin git ca-certificates sudo binutils file && \
     # Finish any pending package configuration so dpkg is left in a clean state
@@ -184,6 +188,8 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists /var/cache/apt/ && \
     # Install hacking tools via pip
     uv pip install --system --break-system-packages --exclude-newer "2 days" ssh-audit dirsearch && \
+    # Remove the sources of the Dirsearch Rust engine, since it's not built nor used
+    rm -rf /opt/python/lib/python3*/site-packages/dirsearch/native && \
     # Install hacking tools from source
     mkdir -p /opt && \
     git clone https://github.com/fullhunt/log4j-scan.git /opt/log4j-scan && \
@@ -193,8 +199,10 @@ RUN apt update && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/log4j-scan/requirements.txt && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/spring4shell-scan/requirements.txt && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/EmailHarvester/requirements.txt && \
+    # Clean uv cache, which keeps a copy of every installed package
+    uv cache clean && \
     # Update tooling resources
-    searchsploit --update || true && \
+    (searchsploit --update || true) && \
     # The exploits database is updated as root via Git, so the rootless user can't have write access
     # to it. Otherwise, it could tamper with the Git repository to get commands executed as root
     chmod -R go-w /usr/share/exploitdb && \

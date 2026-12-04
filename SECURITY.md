@@ -18,7 +18,7 @@ Use one of these private channels instead:
 | Channel | How | When to use it |
 | --- | --- | --- |
 | GitHub Security Advisories | [Report a vulnerability](https://github.com/pablosnt/rekono/security/advisories/new) | Preferred. Only you and the maintainers can see it, and the whole process is managed there |
-| Email | [rekono.project@gmail.com](mailto:rekono.project@gmail.com) | If you don't have a GitHub account or you prefer email |
+| Email | [security@rekono.dev](mailto:security@rekono.dev) | If you don't have a GitHub account or you prefer email |
 
 Note that security fixes are only released for the latest version of Rekono. Before reporting an issue, please check that it still affects the [latest release](https://github.com/pablosnt/rekono/releases/latest) or the `develop` branch.
 

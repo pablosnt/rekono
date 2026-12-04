@@ -1,2 +1,4 @@
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
 ignoreScripts: true
