@@ -1,8 +1,8 @@
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
-  - "@nuxt/ui@4.13.1"
-  - motion-v@2.13.0
-  - tailwind-merge@3.7.1
+  - cross-spawn@7.1.2
+  - minimatch@11.0.10
+  - tar@8.0.2
 ignoreScripts: true
 shamefullyHoist: true
 ignoredBuiltDependencies:
@@ -14,3 +14,4 @@ ignoredBuiltDependencies:
 overrides:
   readdir-glob>minimatch: ^11.0.1
   json-schema-to-typescript-lite>@apidevtools/json-schema-ref-parser: ^15.3.6
+  "@mapbox/node-pre-gyp>tar": 8.0.2
