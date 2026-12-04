@@ -44,10 +44,10 @@ class GHSA(BaseCveProvider):
         # GitHub reports the score of every CVSS version that it knows, so the newest one that
         # actually has a score is the one taken
         for version in ["4", "3", "2"]:
-            _cvss = info["cvss_severities"].get(f"cvss_v{version}")
-            cvss_base_score = _cvss.get("score", 0)
-            if not _cvss or cvss_base_score == 0:
+            _cvss = (info.get("cvss_severities") or {}).get(f"cvss_v{version}") or {}
+            if not _cvss.get("score"):
                 continue
+            cvss_base_score = _cvss["score"]
             cvss_vector = _cvss.get("vector_string")
             cvss_version = f"{version}.0"
             # The vector says which minor version was used to calculate the score, which the
@@ -57,6 +57,7 @@ class GHSA(BaseCveProvider):
                 if parsed_version and parsed_version.startswith(version):
                     cvss_version = parsed_version
             break
+        epss = info.get("epss") or {}
         return self.CveEnrichment(
             name=info["summary"],
             description=info["description"],
@@ -64,10 +65,8 @@ class GHSA(BaseCveProvider):
             cvss_base_score=cvss_base_score,
             cvss_vector=cvss_vector,
             cvss_version=cvss_version,
-            epss_score=info.get("epss", {}).get("percentage") * 100 if info.get("epss", {}).get("percentage") else None,
-            epss_percentile=info.get("epss", {}).get("percentile") * 100
-            if info.get("epss", {}).get("percentile")
-            else None,
+            epss_score=epss["percentage"] * 100 if epss.get("percentage") else None,
+            epss_percentile=epss["percentile"] * 100 if epss.get("percentile") else None,
             technologies=[
                 v.get("package", {}).get("name")
                 for v in info.get("vulnerabilities", [])
