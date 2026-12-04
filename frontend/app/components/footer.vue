@@ -78,8 +78,8 @@
           },
           {
             'aria-label': 'Contact by email',
-            icon: 'i-simple-icons-gmail',
-            to: 'mailto:rekono.project@gmail.com',
+            icon: 'i-lucide-mail',
+            to: 'mailto:support@rekono.dev',
             target: '_blank',
           },
           {
