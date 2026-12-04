@@ -128,3 +128,15 @@ class GhsaTest(BaseTest, TestCase):
         if enrichment:
             self.assertEqual(10.0, enrichment.cvss_base_score)
             self.assertEqual("3.1", enrichment.cvss_version)
+
+    def test_parse_cve_null_cvss_and_epss(self) -> None:
+        enrichment = self.ghsa._parse_cve(
+            "CVE-2021-44228", [{**data, "cvss_severities": {"cvss_v4": None}, "epss": None}]
+        )
+        self.assertIsNotNone(enrichment)
+        if enrichment:
+            self.assertIsNone(enrichment.cvss_base_score)
+            self.assertIsNone(enrichment.cvss_vector)
+            self.assertIsNone(enrichment.cvss_version)
+            self.assertIsNone(enrichment.epss_score)
+            self.assertIsNone(enrichment.epss_percentile)
