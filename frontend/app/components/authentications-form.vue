@@ -18,7 +18,11 @@
           size="lg"
           required
           leading
-          @update:model-value="formData.name = undefined; formData.secret = undefined; form.clear()"
+          @update:model-value="
+            formData.name = undefined;
+            formData.secret = undefined;
+            form.clear();
+          "
         >
           <template #trailing>
             <UIcon
@@ -33,7 +37,10 @@
               color="neutral"
               size="sm"
               aria-label="Remove authentication"
-              @click="formData.type = 'None'; validate(formData)"
+              @click="
+                formData.type = 'None';
+                validate(formData);
+              "
             />
           </template>
         </USelectMenu>
@@ -94,9 +101,9 @@ const formData = ref({
 emit("validation-change", true);
 const formSchema = computed(() =>
   z.object({
-  type: z.enum(authenticationTypes),
-  name: validation.name("name", formData.value.type !== "None", 100),
-  secret: validation.secret("secret", formData.value.type !== "None", 500),
+    type: z.enum(authenticationTypes),
+    name: validation.name("name", formData.value.type !== "None", 100),
+    secret: validation.secret("secret", formData.value.type !== "None", 500),
   }),
 );
 const loading = ref(false);
