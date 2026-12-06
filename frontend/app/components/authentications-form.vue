@@ -18,6 +18,7 @@
           size="lg"
           required
           leading
+          @update:model-value="formData.name = undefined; formData.secret = undefined; form.clear()"
         >
           <template #trailing>
             <UIcon
@@ -26,18 +27,23 @@
               name="i-lucide-chevron-down"
             />
             <UButton
-              v-else
+              v-else-if="formData.type !== 'None'"
               icon="i-lucide-x"
               variant="ghost"
               color="neutral"
               size="sm"
               aria-label="Remove authentication"
-              @click="formData.type = 'None'"
+              @click="formData.type = 'None'; validate(formData)"
             />
           </template>
         </USelectMenu>
       </UFormField>
-      <UFormField v-if="formData.type !== 'None'" :label="labels.name" required>
+      <UFormField
+        v-if="formData.type !== 'None'"
+        name="name"
+        :label="labels.name"
+        required
+      >
         <UInput
           v-model="formData.name"
           :placeholder="labels.name"
@@ -47,6 +53,7 @@
       </UFormField>
       <UFormField
         v-if="formData.type !== 'None'"
+        name="secret"
         :label="labels.secret"
         required
       >
@@ -85,11 +92,13 @@ const formData = ref({
   secret: undefined,
 });
 emit("validation-change", true);
-const formSchema = z.object({
+const formSchema = computed(() =>
+  z.object({
   type: z.enum(authenticationTypes),
   name: validation.name("name", formData.value.type !== "None", 100),
   secret: validation.secret("secret", formData.value.type !== "None", 500),
-});
+  }),
+);
 const loading = ref(false);
 const labels = computed(() => {
   if (formData.value.type) {
@@ -112,13 +121,11 @@ const labels = computed(() => {
 });
 
 function validate(data) {
-  if (formSchema) {
-    try {
-      formSchema.parse(data);
-      emit("validation-change", true);
-    } catch {
-      emit("validation-change", false);
-    }
+  try {
+    formSchema.value.parse(data);
+    emit("validation-change", true);
+  } catch {
+    emit("validation-change", false);
   }
 }
 
