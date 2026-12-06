@@ -47,7 +47,7 @@ exclude-newer-package = { django = "1 day", svglib = "6 days" }
 constraint-dependencies = [
     # Force non-vulnerable versions of transitive dependencies pulled by xhtml2pdf
     "pillow>=12.3.0",
-    "pypdf>=6.15.0",
+    "pypdf>=7.1.1",
     "svglib>=2.5.0",
     # Force a non-vulnerable version of the transitive dependency pulled by django
     "sqlparse>=0.6.0",
