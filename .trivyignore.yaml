@@ -12,3 +12,9 @@ vulnerabilities:
   - id: GHSA-537c-gmf6-5ccf
     purls:
       - "pkg:pypi/cryptography@47.0.0"
+  # uv bundles rsa 0.9.10 only for the cloud index authentication which Rekono doesn't use. No uv release uses rsa 0.10 yet
+  - id: CVE-2023-49092
+    paths:
+      - "usr/bin/uv"
+    purls:
+      - "pkg:cargo/rsa@0.9.10"
