@@ -166,8 +166,6 @@ ENV REKONO_HOME=/rekono
 
 COPY --from=build-backend /opt/python /opt/python
 COPY --from=build-backend /usr/local/bin/uv /bin/
-COPY --from=build-backend /code /code
-WORKDIR /code
 
 # Install hacking tools supported via apt
 RUN apt update && \
@@ -209,18 +207,21 @@ RUN apt update && \
     # Rootless user
     useradd --uid 65532 --create-home rekono && \
     chown -R rekono:rekono /opt && \
-    chown -R rekono:rekono /code && \
     echo "rekono ALL=(root) NOPASSWD: /usr/local/sbin/update-tooling.sh" > /etc/sudoers.d/rekono-update-tooling && \
     chmod 440 /etc/sudoers.d/rekono-update-tooling && \
     chown -R rekono:rekono /usr/share/cmseek && \
     chown -R rekono:rekono /usr/share/seclists && \
     chown -R rekono:rekono /usr/share/dirb/wordlists
 
-COPY --from=build-backend --chown=rekono:rekono /rekono /rekono
-COPY --chmod=755 --chown=rekono:rekono docker/entrypoints/initializer.sh /entrypoints/initializer.sh
-COPY --chmod=755 --chown=rekono:rekono docker/entrypoints/executions-worker.sh /entrypoints/executions-worker.sh
-COPY --chmod=700 --chown=root:root docker/entrypoints/update-tooling.sh /usr/local/sbin/update-tooling.sh
 USER rekono
 
 # Pre-install nuclei templates in the rekono user's home
 RUN nuclei -update-templates
+
+COPY --from=build-backend --chown=rekono:rekono /code /code
+COPY --from=build-backend --chown=rekono:rekono /rekono /rekono
+COPY --chmod=755 --chown=rekono:rekono docker/entrypoints/initializer.sh /entrypoints/initializer.sh
+COPY --chmod=755 --chown=rekono:rekono docker/entrypoints/executions-worker.sh /entrypoints/executions-worker.sh
+COPY --chmod=700 --chown=root:root docker/entrypoints/update-tooling.sh /usr/local/sbin/update-tooling.sh
+
+WORKDIR /code
