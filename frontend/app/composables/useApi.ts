@@ -72,7 +72,6 @@ export default function (
         case 401: {
           if (
             requestUrl.includes("/api/security/refresh/") ||
-            requestUrl.includes("/api/security/logout/") ||
             (error.data.detail &&
               error.data.detail === "Incorrect authentication credentials." &&
               (requestUrl.includes("/api/profile/mfa/enable/") ||
