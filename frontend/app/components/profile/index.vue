@@ -105,7 +105,7 @@ const items = computed(() =>
 
 function logout() {
   if (userStore.is_authenticated) {
-    api.create("");
+    api.create("").catch(() => {});
   }
   return userStore.logout();
 }

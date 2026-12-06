@@ -1,4 +1,8 @@
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
+  - minimatch@11.0.10
+  - tar@8.0.2
 ignoreScripts: true
 shamefullyHoist: true
 ignoredBuiltDependencies:
@@ -7,3 +11,7 @@ ignoredBuiltDependencies:
   - esbuild
   - unrs-resolver
   - vue-demi
+overrides:
+  readdir-glob>minimatch: ^11.0.1
+  json-schema-to-typescript-lite>@apidevtools/json-schema-ref-parser: ^15.3.6
+  "@mapbox/node-pre-gyp>tar": 8.0.2

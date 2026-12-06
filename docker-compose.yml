@@ -2,6 +2,7 @@ services:
   postgres:
     restart: always
     image: postgres:18-bookworm
+    pull_policy: always
     hostname: postgres
     container_name: postgres
     user: postgres
@@ -59,7 +60,8 @@ services:
 
   valkey:
     restart: always
-    image: valkey/valkey:8-bookworm
+    image: valkey/valkey:9-trixie
+    pull_policy: always
     healthcheck:
       test: ["CMD", "valkey-cli", "ping"]
       interval: 5s
@@ -77,6 +79,7 @@ services:
   initializer:
     restart: 'no'
     image: pablosnt/rekono-worker:latest
+    pull_policy: always
     command: bash /entrypoints/initializer.sh
     container_name: initializer
     volumes:
@@ -105,6 +108,7 @@ services:
   tasks-worker:
     restart: always
     image: pablosnt/rekono-backend:latest
+    pull_policy: always
     command: uv run --no-dev manage.py rqworker tasks --with-scheduler
     hostname: tasks-worker
     volumes:
@@ -133,6 +137,7 @@ services:
   executions-worker:
     restart: always
     image: pablosnt/rekono-worker:latest
+    pull_policy: always
     command: bash /entrypoints/executions-worker.sh
     hostname: executions-worker
     volumes:
@@ -161,6 +166,7 @@ services:
   findings-worker:
     restart: always
     image: pablosnt/rekono-backend:latest
+    pull_policy: always
     command: uv run --no-dev manage.py rqworker findings
     hostname: findings-worker
     volumes:
@@ -187,6 +193,7 @@ services:
   monitor-worker:
     restart: always
     image: pablosnt/rekono-backend:latest
+    pull_policy: always
     command: uv run --no-dev manage.py rqworker monitor --with-scheduler
     hostname: monitor-worker
     volumes:
@@ -213,6 +220,7 @@ services:
   telegram-bot:
     restart: always
     image: pablosnt/rekono-backend:latest
+    pull_policy: always
     command: uv run --no-dev manage.py telegram_bot
     hostname: telegram_bot
     container_name: telegram-bot
@@ -240,6 +248,7 @@ services:
   backend:
     restart: always
     image: pablosnt/rekono-backend:latest
+    pull_policy: always
     command: sh /entrypoints/deploy-backend.sh
     hostname: backend
     container_name: backend
@@ -277,6 +286,7 @@ services:
   frontend:
     restart: always
     image: pablosnt/rekono-frontend:latest
+    pull_policy: always
     hostname: frontend
     container_name: frontend
     healthcheck:
@@ -295,6 +305,7 @@ services:
   nginx:
     restart: always
     image: pablosnt/rekono-nginx:latest
+    pull_policy: always
     hostname: nginx
     container_name: nginx
     ports:

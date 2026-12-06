@@ -18,7 +18,7 @@
           {
             'aria-label': 'Kali Linux',
             icon: 'i-simple-icons-kalilinux',
-            to: 'https://www.kali.org/tools/rekono-kbx/',
+            to: 'https://www.kali.org/tools/rekono/',
             target: '_blank',
           },
           {
@@ -78,8 +78,8 @@
           },
           {
             'aria-label': 'Contact by email',
-            icon: 'i-simple-icons-gmail',
-            to: 'mailto:rekono.project@gmail.com',
+            icon: 'i-lucide-mail',
+            to: 'mailto:support@rekono.dev',
             target: '_blank',
           },
           {
