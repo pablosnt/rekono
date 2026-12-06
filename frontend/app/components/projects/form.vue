@@ -37,6 +37,7 @@
               @validation-change="
                 (isValid) => $emit('validation-change', isValid)
               "
+              @new-loading="(newLoading) => $emit('new-loading', newLoading)"
             />
           </template>
           <template v-else>
@@ -45,6 +46,7 @@
               :api="targetApi"
               :entity="project"
               @submit="(data) => $emit('submit', data.project)"
+              @new-loading="(newLoading) => $emit('new-loading', newLoading)"
               @new-submit-label="
                 (newSubmitLabel) => $emit('new-submit-label', newSubmitLabel)
               "

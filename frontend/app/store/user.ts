@@ -36,7 +36,8 @@ export const useUserStore = defineStore("user", {
     refresh() {
       useApi("")
         .refresh()
-        .then((response) => this.scheduleSilentRefreshing(response.access));
+        .then((response) => this.scheduleSilentRefreshing(response.access))
+        .catch(() => {});
     },
     logout() {
       if (this.refreshTimeout) clearTimeout(this.refreshTimeout);

@@ -159,14 +159,18 @@ function submit() {
             color: "success",
           });
         }
-        loading.value = false;
-        emit("new-loading", loading.value);
-        genericApi.get(`projects/${project.value.id}/`).then((response) => {
-          emit("submit", {
-            project: response,
-            targets: createdTargets,
+        genericApi
+          .get(`projects/${project.value.id}/`)
+          .then((response) => {
+            emit("submit", {
+              project: response,
+              targets: createdTargets,
+            });
+          })
+          .finally(() => {
+            loading.value = false;
+            emit("new-loading", loading.value);
           });
-        });
       });
     } else {
       emit("submit", { project: project.value, targets: [] });
