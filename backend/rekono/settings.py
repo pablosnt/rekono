@@ -15,7 +15,7 @@ from rekono.config import RekonoConfig
 warnings.filterwarnings("ignore", category=SyntaxWarning, module=r".*telegram_app.*")
 
 DESCRIPTION = "Offensive security platform that automates attack surface discovery and vulnerability management"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 CONFIG = RekonoConfig()
 

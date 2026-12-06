@@ -3,6 +3,96 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-06
+
+### Changed
+
+- Update link to the new Kali Linux package [rekono](https://www.kali.org/tools/rekono/) (https://github.com/pablosnt/rekono/issues/409)
+- Replace the support email address linked in the UI footer by `support@rekono.dev` (https://github.com/pablosnt/rekono/issues/425)
+- Upgrade `Python` version used by the Docker images to `3.14` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade required `Python` version to `3.11.5` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `Valkey` Docker image version to `9-trixie` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `nginx` Docker image version to `1.31-alpine-slim` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `pnpm` version to `12.21.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `django-filter` version to `26.2` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `django-rq` version to `4.2.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `django-taggit` version to `7.0.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `rq` version to `3.0.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `cryptography` version to `50.0.2` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `markdown` version to `3.11.4` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `psycopg` version to `3.3.9` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `pycryptodome` version to `4.6.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `pyotp` version to `2.12.2` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `pyyaml` version to `6.0.4` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@nuxt/ui` version to `4.13.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `vue` version to `3.5.46` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `pinia` version to `4.1.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `@tiptap/*` packages version to `3.35.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@unovis/ts` and `@unovis/vue` version to `1.8.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `shiki` version to `4.6.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `react` and `react-dom` version to `19.3.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `react-email` version to `6.11.17` (https://github.com/pablosnt/rekono/pull/424)
+
+### Fixed
+
+- Pin Rekono logo loaded on email templates to the current latest `main` commit (https://github.com/pablosnt/rekono/issues/408)
+- Update icon for DefectDojo integration (https://github.com/pablosnt/rekono/issues/412)
+- Deduplicate vulnerabilities by CVE, or by name and description when there is no CVE, only within the same technology or port (https://github.com/pablosnt/rekono/issues/413)
+- Deduplicate exploits by Exploit-DB ID, or by reference when there is no Exploit-DB ID, only within the same vulnerability or technology (https://github.com/pablosnt/rekono/issues/413)
+- Keep the order of the paths and CVEs reported by JoomScan and ssh-audit, so the same results always produce the same findings (https://github.com/pablosnt/rekono/issues/413)
+- Prevent failures on GitHub advisories without CVSS or EPSS data (https://github.com/pablosnt/rekono/issues/423)
+- Require name and secret in the authentication form when the authentication type isn't `None` (https://github.com/pablosnt/rekono/issues/422)
+- Stop the loading state of the submit button when the creation of a project or a target port fails (https://github.com/pablosnt/rekono/issues/422)
+- Validate the whole path value in the UI, and not only its beginning (https://github.com/pablosnt/rekono/issues/422)
+- Allow `blob:` images in the Content Security Policy, used by the file preview of the wordlist upload (https://github.com/pablosnt/rekono/issues/422)
+- Prevent uncaught errors on logout and on the session refresh when the authentication tokens aren't valid anymore (https://github.com/pablosnt/rekono/issues/422)
+- Show the current year in the copyright footer of the PDF reports (https://github.com/pablosnt/rekono/issues/422)
+- Update icons for JoomScan tool and NVD NIST integration (https://github.com/pablosnt/rekono/issues/422)
+
+### Security
+
+- Upgrade `certifi` version to `2026.11.20` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `Django` version to `5.2.20` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `djangorestframework` version to `3.18.3` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `gunicorn` version to `27.0.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `pyjwt` version to `2.15.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `tornado` version to `6.6.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `xhtml2pdf` version to `0.2.29` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `anyio` version to `4.16.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `pillow` version to `13.0.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `pypdf` version to `7.2.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `soupsieve` version to `4.1.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `sqlparse` version to `0.6.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `svglib` version to `2.5.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `urllib3` version to `2.8.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `nuxt` version to `4.7.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@nuxt/nitro-server` version to `4.7.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@nuxt/schema` version to `4.7.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@nuxt/vite-builder` version to `4.7.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@vue/server-renderer` version to `3.5.46` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `@tiptap/core` version to `3.35.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `brace-expansion` version to `5.1.0` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `cross-spawn` version to `7.1.2` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `devalue` version to `6.0.4` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `engine.io` version to `6.6.13` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `esbuild` version to `0.28.2` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `fast-uri` version to `3.1.9` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `glob` version to `14.0.6` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `js-yaml` version to `4.3.2` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `launch-editor` version to `2.14.2` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `maplibre-gl` version to `6.19.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `minimatch` version to `11.0.10` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `node-forge` version to `1.4.4` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `postcss-selector-parser` version to `7.2.1` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `serialize-javascript` version to `7.1.4` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `seroval` version to `1.8.2` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `shell-quote` version to `1.12.0` (https://github.com/pablosnt/rekono/pull/417)
+- Upgrade `tar` version to `8.0.2` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `terser` version to `5.51.4` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `undici` version to `8.13.1` (https://github.com/pablosnt/rekono/pull/424)
+- Upgrade `vite` version to `8.4.0` (https://github.com/pablosnt/rekono/pull/424)
+
+
 ## [2.0.0] - 2026-08-22
 
 ### Added
