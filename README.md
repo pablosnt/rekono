@@ -82,7 +82,7 @@ The findings detected by the [hacking tools](#hacking-tools) are nothing if we d
 | ----------- | ---- | ------- |
 | [DefectDojo](https://www.defectdojo.com/) | Vulnerability Management | Findings detected by Rekono executions are shipped to DefectDojo, to make their management and reporting easier |
 | [Virus Total](https://www.virustotal.com/) | Malware Analysis | Identified hosts are verified in VirusTotal to get metadata about their reputation and malware analysis conclusions |
-| [ScanMalware](https://scanmalware.com/) | Malware Analysis | The public scans of the identified hosts are checked in ScanMalware to know if their websites were seen serving phishing or malware, including the AI verdict and the link to the evidence. Disabled by default |
+| [ScanMalware](https://scanmalware.com/) | Malware Analysis | The public scans of the identified hosts are checked in ScanMalware to know if their websites were seen serving phishing or malware, including the AI verdict and the link to the evidence. Only the domains of the hosts with a public IP are sent, and it can be disabled |
 | [HackTricks](https://hacktricks.wiki/) | Hacking Wiki | The findings that have a related page in HackTricks will be linked to it, for auditors to get more information easily |
 | [CVE Crowd](https://cvecrowd.com/) | Trending CVEs | Detected CVEs are marked as trending if CVE Crowd identifies them as so |
 | [FIRST EPSS](https://first.org/epss) | EPSS provider | We get EPSS scores and percentiles for the detected CVEs from this source |
