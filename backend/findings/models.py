@@ -138,7 +138,10 @@ class Host(HacktricksFinding):
                         ("Suspicious Analysis", instance.suspicious_analysis),
                         ("Total Analysis", instance.total_analysis),
                         ("ScanMalware Verdict", instance.scan_verdict),
-                        ("ScanMalware Risk Score", instance.scan_risk_score),
+                        (
+                            "ScanMalware Risk Score",
+                            f"{instance.scan_risk_score}/10" if instance.scan_risk_score is not None else None,
+                        ),
                         ("ScanMalware Scam Type", instance.scan_scam_type),
                         ("ScanMalware Scan Date", instance.scan_date),
                         ("ScanMalware Scan", instance.scan_link),
