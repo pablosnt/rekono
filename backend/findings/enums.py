@@ -59,6 +59,16 @@ class HostOS(models.TextChoices):
     OTHER = "Other"
 
 
+class ScanVerdict(models.TextChoices):
+    """Verdict of ScanMalware about a website, ordered from the best to the worst one."""
+
+    LEGITIMATE = "LEGITIMATE"
+    LOW_RISK = "LOW_RISK"
+    MODERATE_RISK = "MODERATE_RISK"
+    HIGH_RISK = "HIGH_RISK"
+    CONFIRMED_SCAM = "CONFIRMED_SCAM"
+
+
 class PortStatus(models.TextChoices):
     """State of a port, as the port scanners report it.
 

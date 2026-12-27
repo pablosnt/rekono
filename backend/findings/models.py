@@ -15,6 +15,7 @@ from findings.enums import (
     OSINTDataType,
     PathType,
     PortStatus,
+    ScanVerdict,
     Severity,
     TransportProtocol,
 )
@@ -84,6 +85,11 @@ class Host(HacktricksFinding):
         suspicious_analysis: VirusTotal engines that flagged the host as suspicious.
         total_analysis: VirusTotal engines that analyzed the host.
         whois: WHOIS record of the IP address, as the registry returns it.
+        scan_verdict: Worst ScanMalware verdict on the recent scans of the domain.
+        scan_risk_score: ScanMalware risk score of that scan, from 0 to 10.
+        scan_scam_type: Kind of scam or malware that ScanMalware identified.
+        scan_date: When that scan was performed.
+        scan_link: Link to that scan and its evidence.
     """
 
     ip = models.TextField(max_length=30)
@@ -99,6 +105,11 @@ class Host(HacktricksFinding):
     suspicious_analysis = models.IntegerField(blank=True, null=True)
     total_analysis = models.IntegerField(blank=True, null=True)
     whois = models.TextField(blank=True, null=True)
+    scan_verdict = models.TextField(max_length=20, choices=ScanVerdict.choices, blank=True, null=True)
+    scan_risk_score = models.IntegerField(blank=True, null=True)
+    scan_scam_type = models.TextField(max_length=100, blank=True, null=True)
+    scan_date = models.DateTimeField(blank=True, null=True)
+    scan_link = models.TextField(max_length=300, blank=True, null=True)
 
     _unique_fields = [Finding.UniqueField("ip")]
     _filters = [Finding.Filter(TargetType, "ip", processor=lambda a: Target.get_type(a))]
@@ -126,6 +137,11 @@ class Host(HacktricksFinding):
                         ("Malicious Analysis", instance.malicious_analysis),
                         ("Suspicious Analysis", instance.suspicious_analysis),
                         ("Total Analysis", instance.total_analysis),
+                        ("ScanMalware Verdict", instance.scan_verdict),
+                        ("ScanMalware Risk Score", instance.scan_risk_score),
+                        ("ScanMalware Scam Type", instance.scan_scam_type),
+                        ("ScanMalware Scan Date", instance.scan_date),
+                        ("ScanMalware Scan", instance.scan_link),
                     ]
                     if v
                 ]

@@ -149,7 +149,7 @@
                         {% if items.Host %}
                             {% for h in items.Host %}
                                 <h3>{{ h.Host.ip}}</h3>
-                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None %}
+                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None or h.Host.scan_verdict %}
                                     <table border="1" cellspacing="1" cellpadding="5">
                                         <tbody>
                                             {% if h.Host.domain %}
@@ -192,6 +192,12 @@
                                                 <tr>
                                                     <th bgcolor="#dc3545" class="white" width="30%">Suspicious analysis</th>
                                                     <td width="70%">{{ h.Host.suspicious_analysis }}/{{ h.Host.total_analysis }}</td>
+                                                </tr>
+                                            {% endif %}
+                                            {% if h.Host.scan_verdict %}
+                                                <tr>
+                                                    <th bgcolor="#dc3545" class="white" width="30%">ScanMalware verdict</th>
+                                                    <td width="70%" class="longtext"><a href="{{ h.Host.scan_link }}">{{ h.Host.get_scan_verdict_display }}</a>{% if h.Host.scan_scam_type %} ({{ h.Host.scan_scam_type }}){% endif %}{% if h.Host.scan_date %}, scanned on {{ h.Host.scan_date|date:"Y-m-d" }}{% endif %}</td>
                                                 </tr>
                                             {% endif %}
                                         </tbody>

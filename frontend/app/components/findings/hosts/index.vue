@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { hostOS } from "~/constants";
+import { hostOS, scanVerdicts } from "~/constants";
 import { useIntegrationsStore } from "~/store/integrations";
 
 defineProps<{ disableUrlSync?: boolean; linkToOriginalPage?: string }>();
@@ -226,6 +226,31 @@ const columns = computed(() => [
         },
       ]
     : []),
+  ...(integrations.scanmalware?.enabled
+    ? [
+        {
+          accessorKey: "scan_verdict",
+          header: "ScanMalware",
+          icon: "i-lucide-shield-alert",
+          cell: ({ row }) => {
+            const verdict = scanVerdicts.find(
+              (v) => v.value === row.original.scan_verdict,
+            );
+            return verdict
+              ? h(resolveComponent("UButton"), {
+                  label: verdict.label,
+                  icon: verdict.icon,
+                  color: verdict.color,
+                  variant: "subtle",
+                  to: row.original.scan_link,
+                  target: "_blank",
+                  external: true,
+                })
+              : table.noDataCell;
+          },
+        },
+      ]
+    : []),
   {
     accessorKey: "ports",
     header: "Ports",
@@ -242,5 +267,8 @@ const columns = computed(() => [
   },
 ]);
 
-onMounted(integrations.fetchVirusTotal);
+onMounted(() => {
+  integrations.fetchVirusTotal();
+  integrations.fetchScanMalware();
+});
 </script>

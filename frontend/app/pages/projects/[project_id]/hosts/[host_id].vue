@@ -165,6 +165,51 @@
         </div>
       </UPageCard>
       <UPageCard
+        v-if="scanVerdict && integrations.scanmalware?.enabled"
+        title="ScanMalware"
+        description="Worst verdict on the recent public scans of this domain"
+        variant="outline"
+      >
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4 w-full">
+          <UBadge
+            :label="scanVerdict.label"
+            :icon="scanVerdict.icon"
+            :color="scanVerdict.color"
+            variant="subtle"
+            size="xl"
+          />
+          <div
+            v-if="
+              host.scan_risk_score !== null &&
+              host.scan_risk_score !== undefined
+            "
+            class="flex items-center gap-2"
+          >
+            <span class="text-muted">Risk score:</span>
+            <span class="text-base">{{ host.scan_risk_score }}/10</span>
+          </div>
+          <div v-if="host.scan_scam_type" class="flex items-center gap-2">
+            <span class="text-muted">Type:</span>
+            <span class="text-base">{{ host.scan_scam_type }}</span>
+          </div>
+          <div v-if="host.scan_date" class="flex items-center gap-2">
+            <span class="text-muted">Scanned on:</span>
+            <span class="text-base">{{
+              new Date(host.scan_date).toLocaleDateString()
+            }}</span>
+          </div>
+          <UButton
+            label="View scan"
+            icon="i-lucide-external-link"
+            color="neutral"
+            variant="ghost"
+            :to="host.scan_link"
+            target="_blank"
+            external
+          />
+        </div>
+      </UPageCard>
+      <UPageCard
         v-if="host?.port.length > 0"
         variant="outline"
         :ui="{ header: 'w-full', container: 'min-w-0' }"
@@ -180,7 +225,7 @@
 </template>
 
 <script setup lang="ts">
-import { hostOS } from "~/constants";
+import { hostOS, scanVerdicts } from "~/constants";
 import { useIntegrationsStore } from "~/store/integrations";
 
 const api = useApi("/api/hosts/");
@@ -189,6 +234,9 @@ const integrations = useIntegrationsStore();
 const host = ref();
 const osConfig = ref();
 const loading = ref(true);
+const scanVerdict = computed(() =>
+  scanVerdicts.find((v) => v.value === host.value?.scan_verdict),
+);
 
 function fetch(initial: boolean = false) {
   loading.value = true;
@@ -205,5 +253,6 @@ function fetch(initial: boolean = false) {
 onMounted(() => {
   fetch(true);
   integrations.fetchVirusTotal();
+  integrations.fetchScanMalware();
 });
 </script>

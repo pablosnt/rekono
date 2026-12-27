@@ -17,6 +17,7 @@ export const useIntegrationsStore = defineStore("integrations", {
       settings: null as VirusTotalSettings | null,
     },
     hacktricks: null as Integration | null,
+    scanmalware: null as Integration | null,
     defectdojo: {
       integration: null as Integration | null,
       settings: null as DefectDojoSettings | null,
@@ -26,6 +27,7 @@ export const useIntegrationsStore = defineStore("integrations", {
       smtp: null as number | null,
       virustotal: null as number | null,
       hacktricks: null as number | null,
+      scanmalware: null as number | null,
       defectdojo: null as number | null,
     },
   }),
@@ -37,6 +39,7 @@ export const useIntegrationsStore = defineStore("integrations", {
         this.virustotal.integration === null &&
         this.virustotal.settings === null &&
         this.hacktricks === null &&
+        this.scanmalware === null &&
         this.defectdojo.integration === null &&
         this.defectdojo.settings === null
       );
@@ -90,6 +93,15 @@ export const useIntegrationsStore = defineStore("integrations", {
           this.lastFetched.hacktricks = Date.now();
         });
     },
+    fetchScanMalware() {
+      if (this.isFresh("scanmalware")) return;
+      useApi("/api/integrations/")
+        .get("scanmalware/")
+        .then((response: Integration) => {
+          this.scanmalware = response;
+          this.lastFetched.scanmalware = Date.now();
+        });
+    },
     fetchDefectDojo() {
       if (this.isFresh("defectdojo")) return;
       Promise.all([
@@ -111,6 +123,7 @@ export const useIntegrationsStore = defineStore("integrations", {
       this.fetchSmtp();
       this.fetchVirusTotal();
       this.fetchHackTricks();
+      this.fetchScanMalware();
       this.fetchDefectDojo();
     },
     updateTelegramSettings(data: TelegramSettings) {
@@ -127,6 +140,8 @@ export const useIntegrationsStore = defineStore("integrations", {
         };
       } else if (key === "hacktricks" && this.hacktricks) {
         this.hacktricks = { ...this.hacktricks, ...updates };
+      } else if (key === "scanmalware" && this.scanmalware) {
+        this.scanmalware = { ...this.scanmalware, ...updates };
       } else if (key === "virustotal" && this.virustotal.integration) {
         this.virustotal.integration = {
           ...this.virustotal.integration,

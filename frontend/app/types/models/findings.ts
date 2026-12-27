@@ -37,6 +37,11 @@ export interface HostBase extends Finding {
   suspicious_analysis?: number;
   total_analysis?: number;
   whois?: string;
+  scan_verdict?: string;
+  scan_risk_score?: number;
+  scan_scam_type?: string;
+  scan_date?: string;
+  scan_link?: string;
   port: number[];
 }
 
