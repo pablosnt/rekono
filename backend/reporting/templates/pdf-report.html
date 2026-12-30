@@ -149,7 +149,7 @@
                         {% if items.Host %}
                             {% for h in items.Host %}
                                 <h3>{{ h.Host.ip}}</h3>
-                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None or h.Host.scan_verdict %}
+                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None or h.Host.scanmalware_verdict %}
                                     <table border="1" cellspacing="1" cellpadding="5">
                                         <tbody>
                                             {% if h.Host.domain %}
@@ -194,10 +194,13 @@
                                                     <td width="70%">{{ h.Host.suspicious_analysis }}/{{ h.Host.total_analysis }}</td>
                                                 </tr>
                                             {% endif %}
-                                            {% if h.Host.scan_verdict %}
+                                            {% if h.Host.scanmalware_verdict %}
                                                 <tr>
-                                                    <th bgcolor="#dc3545" class="white" width="30%">ScanMalware verdict</th>
-                                                    <td width="70%" class="longtext"><a href="{{ h.Host.scan_link }}">{{ h.Host.get_scan_verdict_display }}</a>{% if h.Host.scan_scam_type %} ({{ h.Host.scan_scam_type }}){% endif %}{% if h.Host.scan_date %}, scanned on {{ h.Host.scan_date|date:"Y-m-d" }}{% endif %}</td>
+                                                    <th bgcolor="#dc3545" class="white" width="30%">ScanMalware Analysis</th>
+                                                    <td width="70%" class="longtext">
+                                                        <a href="{{ h.Host.scanmalware_link }}">{{ h.Host.get_scanmalware_verdict_display }}</a>{% if h.Host.scanmalware_risk_score != None %}, risk score {{ h.Host.scanmalware_risk_score }}/10{% endif %}{% if h.Host.scanmalware_scam_type %}, {{ h.Host.scanmalware_scam_type }}{% endif %}{% if h.Host.scanmalware_impersonated_brand %}, impersonating {{ h.Host.scanmalware_impersonated_brand }}{% endif %}{% if h.Host.scanmalware_date %}, scanned on {{ h.Host.scanmalware_date|date:"Y-m-d" }}{% endif %}
+                                                        {% if h.Host.scanmalware_summary %}<br>{{ h.Host.scanmalware_summary }}{% endif %}
+                                                    </td>
                                                 </tr>
                                             {% endif %}
                                         </tbody>

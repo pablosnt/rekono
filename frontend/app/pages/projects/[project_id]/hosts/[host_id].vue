@@ -128,86 +128,11 @@
         </UPageCard>
       </div>
       <UPageCard
-        v-if="
-          (host?.total_analysis > 0 || host?.reputation !== 0) &&
-          integrations.virustotal.integration?.enabled
-        "
+        v-if="getSources(host).length > 0"
         title="Malware Analysis"
         variant="outline"
       >
-        <div class="flex flex-wrap items-center gap-8 w-full">
-          <UCard
-            v-if="host?.total_analysis > 0 || host?.reputation !== 0"
-            :class="
-              host.reputation > 0
-                ? 'bg-success/10 ring-success/30'
-                : host.reputation < 0
-                  ? 'bg-error/10 ring-error/30'
-                  : 'bg-neutral/10'
-            "
-            class="flex-1 min-w-48 text-center"
-          >
-            <p
-              :class="
-                host.reputation > 0
-                  ? 'text-success'
-                  : host.reputation < 0
-                    ? 'text-error'
-                    : 'text-muted'
-              "
-              class="text-6xl font-bold tabular-nums"
-            >
-              {{ host.reputation > 0 ? "+" : "" }}{{ host.reputation }}
-            </p>
-            <p class="text-muted mt-2">Reputation Score</p>
-          </UCard>
-          <FindingsHostsMalware :host="host" />
-        </div>
-      </UPageCard>
-      <UPageCard
-        v-if="scanVerdict && integrations.scanmalware?.enabled"
-        title="ScanMalware"
-        description="Worst verdict on the recent public scans of this domain"
-        variant="outline"
-      >
-        <div class="flex flex-wrap items-center gap-x-8 gap-y-4 w-full">
-          <UBadge
-            :label="scanVerdict.label"
-            :icon="scanVerdict.icon"
-            :color="scanVerdict.color"
-            variant="subtle"
-            size="xl"
-          />
-          <div
-            v-if="
-              host.scan_risk_score !== null &&
-              host.scan_risk_score !== undefined
-            "
-            class="flex items-center gap-2"
-          >
-            <span class="text-muted">Risk score:</span>
-            <span class="text-base">{{ host.scan_risk_score }}/10</span>
-          </div>
-          <div v-if="host.scan_scam_type" class="flex items-center gap-2">
-            <span class="text-muted">Type:</span>
-            <span class="text-base">{{ host.scan_scam_type }}</span>
-          </div>
-          <div v-if="host.scan_date" class="flex items-center gap-2">
-            <span class="text-muted">Scanned on:</span>
-            <span class="text-base">{{
-              new Date(host.scan_date).toLocaleDateString()
-            }}</span>
-          </div>
-          <UButton
-            label="View scan"
-            icon="i-lucide-external-link"
-            color="neutral"
-            variant="ghost"
-            :to="host.scan_link"
-            target="_blank"
-            external
-          />
-        </div>
+        <FindingsHostsMalware :host="host" />
       </UPageCard>
       <UPageCard
         v-if="host?.port.length > 0"
@@ -225,18 +150,16 @@
 </template>
 
 <script setup lang="ts">
-import { hostOS, scanVerdicts } from "~/constants";
+import { hostOS } from "~/constants";
 import { useIntegrationsStore } from "~/store/integrations";
 
 const api = useApi("/api/hosts/");
 const route = useRoute();
 const integrations = useIntegrationsStore();
+const { getSources } = useMalwareAnalysis();
 const host = ref();
 const osConfig = ref();
 const loading = ref(true);
-const scanVerdict = computed(() =>
-  scanVerdicts.find((v) => v.value === host.value?.scan_verdict),
-);
 
 function fetch(initial: boolean = false) {
   loading.value = true;

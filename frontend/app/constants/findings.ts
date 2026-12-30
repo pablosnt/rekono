@@ -119,10 +119,10 @@ export const hostOS = [
   { value: "Other", icon: "i-lucide-server", color: "neutral" },
 ];
 
-export const scanVerdicts = [
+export const malwareAnalysisVerdicts = [
   {
-    value: "CONFIRMED_SCAM",
-    label: "Confirmed Scam",
+    value: "MALICIOUS",
+    label: "Malicious",
     color: "error",
     icon: "i-lucide-shield-x",
   },
@@ -149,6 +149,12 @@ export const scanVerdicts = [
     label: "Legitimate",
     color: "success",
     icon: "i-lucide-shield-check",
+  },
+  {
+    value: "NOT_ASSESSED",
+    label: "Not Assessed",
+    color: "neutral",
+    icon: "i-lucide-shield-question-mark",
   },
 ];
 

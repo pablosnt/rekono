@@ -236,9 +236,13 @@ class PdfReportTemplateRenderingTest(ApiTest, TestCase):
                     "malicious_analysis": 0,
                     "suspicious_analysis": 3,
                     "total_analysis": 70,
-                    "scan_verdict": "CONFIRMED_SCAM",
-                    "scan_scam_type": "Credential Phishing",
-                    "scan_link": "https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032",
+                    "malware_analysis_verdict": "MALICIOUS",
+                    "scanmalware_verdict": "MALICIOUS",
+                    "scanmalware_risk_score": 9,
+                    "scanmalware_summary": "Fake login page",
+                    "scanmalware_scam_type": "Credential Phishing",
+                    "scanmalware_impersonated_brand": "Example Bank",
+                    "scanmalware_link": "https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032",
                 }
             ],
             credentials_fields=[
@@ -341,9 +345,11 @@ class PdfReportTemplateRenderingTest(ApiTest, TestCase):
         self.assertIn("0/70", html)
         self.assertIn("3/70", html)
         self.assertIn(
-            '<a href="https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032">Confirmed Scam</a>', html
+            '<a href="https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032">Malicious</a>', html
         )
-        self.assertIn("(Credential Phishing)", html)
+        self.assertIn("ScanMalware Analysis", html)
+        self.assertIn("risk score 9/10, Credential Phishing, impersonating Example Bank", html)
+        self.assertIn("Fake login page", html)
 
         # Ports
         for port in ports:

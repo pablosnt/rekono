@@ -63,16 +63,44 @@
 </template>
 
 <script setup lang="ts">
-import { hostOS, scanVerdicts } from "~/constants";
+import { hostOS, malwareAnalysisVerdicts } from "~/constants";
 import { useIntegrationsStore } from "~/store/integrations";
+import type { Host } from "~/types/models";
 
 defineProps<{ disableUrlSync?: boolean; linkToOriginalPage?: string }>();
 const route = useRoute();
 const table = useTable();
 const integrations = useIntegrationsStore();
+const { getSources } = useMalwareAnalysis();
 const locationModalOpen = ref(false);
 const malwareModalOpen = ref(false);
 const selectedHost = ref();
+
+function getMalwareAnalysis(host: Host) {
+  const sources = getSources(host).map((s) => s.slot);
+  const total = host.total_analysis ?? 0;
+  const verdict = sources.includes("scanmalware")
+    ? malwareAnalysisVerdicts.find(
+        (v) => v.value === host.malware_analysis_verdict,
+      )
+    : undefined;
+  const hasEngines = sources.includes("virustotal") && total > 0;
+  if (verdict && (verdict.value !== "NOT_ASSESSED" || !hasEngines)) {
+    return { label: verdict.label, icon: verdict.icon, color: verdict.color };
+  }
+  if (!hasEngines) return undefined;
+  const percentage =
+    (Math.max(
+      0,
+      total - (host.malicious_analysis ?? 0) - (host.suspicious_analysis ?? 0),
+    ) *
+      100) /
+    total;
+  return {
+    label: `${percentage.toPrecision(3)}% Legitimate`,
+    color: percentage > 50 ? "success" : percentage < 20 ? "error" : "warning",
+  };
+}
 
 const columns = computed(() => [
   {
@@ -141,41 +169,31 @@ const columns = computed(() => [
         : table.valueCell(row.original.city);
     },
   },
-  ...(integrations.virustotal.integration?.enabled
+  ...(integrations.virustotal.integration?.enabled ||
+  integrations.scanmalware?.enabled
     ? [
         {
-          accessorKey: "analysis",
+          accessorKey: "malware_analysis_verdict",
           header: "Malware Analysis",
           icon: "i-lucide-search-code",
           cell: ({ row }) => {
-            if ((row.original.total_analysis ?? 0) > 0) {
-              const percentage =
-                (Math.max(
-                  0,
-                  (row.original.total_analysis ?? 0) -
-                    (row.original.malicious_analysis ?? 0) -
-                    (row.original.suspicious_analysis ?? 0),
-                ) *
-                  100) /
-                row.original.total_analysis;
-              return h(resolveComponent("UButton"), {
-                label: `${percentage.toPrecision(3)}% Legitimate`,
-                color:
-                  percentage > 50
-                    ? "success"
-                    : percentage < 20
-                      ? "error"
-                      : "warning",
-                variant: "subtle",
-                onClick: () => {
-                  selectedHost.value = row.original;
-                  malwareModalOpen.value = true;
-                },
-              });
-            }
-            return table.noDataCell;
+            const analysis = getMalwareAnalysis(row.original);
+            return analysis
+              ? h(resolveComponent("UButton"), {
+                  ...analysis,
+                  variant: "subtle",
+                  onClick: () => {
+                    selectedHost.value = row.original;
+                    malwareModalOpen.value = true;
+                  },
+                })
+              : table.noDataCell;
           },
         },
+      ]
+    : []),
+  ...(integrations.virustotal.integration?.enabled
+    ? [
         {
           accessorKey: "reputation",
           header: "Reputation",
@@ -223,31 +241,6 @@ const columns = computed(() => [
                   },
                 )
               : table.noDataCell,
-        },
-      ]
-    : []),
-  ...(integrations.scanmalware?.enabled
-    ? [
-        {
-          accessorKey: "scan_verdict",
-          header: "ScanMalware",
-          icon: "i-lucide-shield-alert",
-          cell: ({ row }) => {
-            const verdict = scanVerdicts.find(
-              (v) => v.value === row.original.scan_verdict,
-            );
-            return verdict
-              ? h(resolveComponent("UButton"), {
-                  label: verdict.label,
-                  icon: verdict.icon,
-                  color: verdict.color,
-                  variant: "subtle",
-                  to: row.original.scan_link,
-                  target: "_blank",
-                  external: true,
-                })
-              : table.noDataCell;
-          },
         },
       ]
     : []),
