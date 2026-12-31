@@ -17,6 +17,7 @@ class IntegrationTest(ApiTestNoData, TestCase):
         ApiTestCase(
             [Role.ADMIN, Role.AUDITOR, Role.READER],
             expected=[
+                {"id": 11, "enabled": True},
                 {"id": 10, "enabled": False},
                 {"id": 9, "enabled": True},
                 {"id": 8, "enabled": True},
@@ -36,6 +37,7 @@ class IntegrationTest(ApiTestNoData, TestCase):
         ApiTestCase(
             [Role.ADMIN, Role.AUDITOR, Role.READER],
             expected=[
+                {"id": 11, "enabled": True},
                 {"id": 10, "enabled": False},
                 {"id": 9, "enabled": True},
                 {"id": 8, "enabled": True},

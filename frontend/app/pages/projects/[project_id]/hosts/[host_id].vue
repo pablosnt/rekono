@@ -128,41 +128,11 @@
         </UPageCard>
       </div>
       <UPageCard
-        v-if="
-          (host?.total_analysis > 0 || host?.reputation !== 0) &&
-          integrations.virustotal.integration?.enabled
-        "
+        v-if="getSources(host).length > 0"
         title="Malware Analysis"
         variant="outline"
       >
-        <div class="flex flex-wrap items-center gap-8 w-full">
-          <UCard
-            v-if="host?.total_analysis > 0 || host?.reputation !== 0"
-            :class="
-              host.reputation > 0
-                ? 'bg-success/10 ring-success/30'
-                : host.reputation < 0
-                  ? 'bg-error/10 ring-error/30'
-                  : 'bg-neutral/10'
-            "
-            class="flex-1 min-w-48 text-center"
-          >
-            <p
-              :class="
-                host.reputation > 0
-                  ? 'text-success'
-                  : host.reputation < 0
-                    ? 'text-error'
-                    : 'text-muted'
-              "
-              class="text-6xl font-bold tabular-nums"
-            >
-              {{ host.reputation > 0 ? "+" : "" }}{{ host.reputation }}
-            </p>
-            <p class="text-muted mt-2">Reputation Score</p>
-          </UCard>
-          <FindingsHostsMalware :host="host" />
-        </div>
+        <FindingsHostsMalware :host="host" />
       </UPageCard>
       <UPageCard
         v-if="host?.port.length > 0"
@@ -186,6 +156,7 @@ import { useIntegrationsStore } from "~/store/integrations";
 const api = useApi("/api/hosts/");
 const route = useRoute();
 const integrations = useIntegrationsStore();
+const { getSources } = useMalwareAnalysis();
 const host = ref();
 const osConfig = ref();
 const loading = ref(true);
@@ -205,5 +176,6 @@ function fetch(initial: boolean = false) {
 onMounted(() => {
   fetch(true);
   integrations.fetchVirusTotal();
+  integrations.fetchScanMalware();
 });
 </script>

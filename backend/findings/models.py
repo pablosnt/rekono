@@ -12,6 +12,7 @@ from django.db import models
 from executions.models import Execution
 from findings.enums import (
     HostOS,
+    MalwareAnalysisVerdict,
     OSINTDataType,
     PathType,
     PortStatus,
@@ -84,6 +85,14 @@ class Host(HacktricksFinding):
         suspicious_analysis: VirusTotal engines that flagged the host as suspicious.
         total_analysis: VirusTotal engines that analyzed the host.
         whois: WHOIS record of the IP address, as the registry returns it.
+        malware_analysis_verdict: Worst verdict of all the malware analysis platforms.
+        scanmalware_verdict: Worst ScanMalware verdict on the recent scans of the domain.
+        scanmalware_risk_score: ScanMalware risk score of that scan, from 0 to 10.
+        scanmalware_summary: Explanation of the verdict, as ScanMalware returns it.
+        scanmalware_scam_type: Kind of scam or malware that ScanMalware identified.
+        scanmalware_impersonated_brand: Brand that the website pretends to be.
+        scanmalware_date: When that scan was performed.
+        scanmalware_link: Link to that scan and its evidence.
     """
 
     ip = models.TextField(max_length=30)
@@ -99,6 +108,16 @@ class Host(HacktricksFinding):
     suspicious_analysis = models.IntegerField(blank=True, null=True)
     total_analysis = models.IntegerField(blank=True, null=True)
     whois = models.TextField(blank=True, null=True)
+    malware_analysis_verdict = models.TextField(
+        max_length=20, choices=MalwareAnalysisVerdict.choices, blank=True, null=True
+    )
+    scanmalware_verdict = models.TextField(max_length=20, choices=MalwareAnalysisVerdict.choices, blank=True, null=True)
+    scanmalware_risk_score = models.IntegerField(blank=True, null=True)
+    scanmalware_summary = models.TextField(max_length=1000, blank=True, null=True)
+    scanmalware_scam_type = models.TextField(max_length=100, blank=True, null=True)
+    scanmalware_impersonated_brand = models.TextField(max_length=100, blank=True, null=True)
+    scanmalware_date = models.DateTimeField(blank=True, null=True)
+    scanmalware_link = models.TextField(max_length=300, blank=True, null=True)
 
     _unique_fields = [Finding.UniqueField("ip")]
     _filters = [Finding.Filter(TargetType, "ip", processor=lambda a: Target.get_type(a))]
@@ -134,6 +153,15 @@ class Host(HacktricksFinding):
         ),
         "severity": Severity.INFO,
     }
+
+    def get_worst_malware_analysis_verdict(self) -> str | None:
+        """Get the worst verdict of the malware analysis platforms.
+
+        Returns:
+            The worst verdict, or None if no platform has any data about the host.
+        """
+        verdicts = [verdict for verdict in [self.scanmalware_verdict] if verdict]
+        return max(verdicts, key=MalwareAnalysisVerdict.values.index, default=None)
 
 
 class Port(HacktricksFinding):
