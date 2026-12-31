@@ -66,6 +66,14 @@ class SimpleHostSerializer(ModelSerializer):
             "suspicious_analysis",
             "total_analysis",
             "whois",
+            "malware_analysis_verdict",
+            "scanmalware_verdict",
+            "scanmalware_risk_score",
+            "scanmalware_summary",
+            "scanmalware_scam_type",
+            "scanmalware_impersonated_brand",
+            "scanmalware_date",
+            "scanmalware_link",
         )
 
 

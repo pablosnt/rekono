@@ -33,6 +33,7 @@ from platforms.hacktricks import HackTricks
 from platforms.hosts_metadata import HostsMetadata
 from platforms.nvdnist.integrations import NvdNist
 from platforms.osv import OSV
+from platforms.scanmalware import ScanMalware
 from platforms.telegram_app.notifications import Telegram
 from platforms.virustotal.integrations import VirusTotal
 from platforms.vulncheck.integrations import VulnCheck
@@ -97,7 +98,7 @@ class FindingsQueue(BaseQueue):
             ]
             integrations_per_finding: list[BaseIntegration] = [
                 integration
-                for integration in [HackTricks(), CveCrowd(), HostsMetadata(), VirusTotal(), First()]
+                for integration in [HackTricks(), CveCrowd(), HostsMetadata(), VirusTotal(), ScanMalware(), First()]
                 if integration.is_enabled() and integration.is_available()
             ]
             integrations_per_execution: list[BaseIntegration] = [DefectDojo()]

@@ -149,7 +149,7 @@
                         {% if items.Host %}
                             {% for h in items.Host %}
                                 <h3>{{ h.Host.ip}}</h3>
-                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None %}
+                                {% if h.Host.os or h.Host.domain or h.Host.country or h.Host.city or h.Host.reputation != None or h.Host.malicious_analysis != None or h.Host.suspicious_analysis != None or h.Host.total_analysis != None or h.Host.scanmalware_verdict %}
                                     <table border="1" cellspacing="1" cellpadding="5">
                                         <tbody>
                                             {% if h.Host.domain %}
@@ -192,6 +192,18 @@
                                                 <tr>
                                                     <th bgcolor="#dc3545" class="white" width="30%">Suspicious analysis</th>
                                                     <td width="70%">{{ h.Host.suspicious_analysis }}/{{ h.Host.total_analysis }}</td>
+                                                </tr>
+                                            {% endif %}
+                                            {% if h.Host.scanmalware_verdict %}
+                                                <tr>
+                                                    <th bgcolor="#dc3545" class="white" width="30%">ScanMalware Analysis</th>
+                                                    <td width="70%" class="longtext">
+                                                        <a href="{{ h.Host.scanmalware_link }}">{{ h.Host.get_scanmalware_verdict_display }}</a>
+                                                        {% if h.Host.scanmalware_risk_score != None %}<div>Risk score: {{ h.Host.scanmalware_risk_score }}/10</div>{% endif %}
+                                                        {% if h.Host.scanmalware_scam_type %}<div>Type: {{ h.Host.scanmalware_scam_type }}</div>{% endif %}
+                                                        {% if h.Host.scanmalware_impersonated_brand %}<div>Impersonated brand: {{ h.Host.scanmalware_impersonated_brand }}</div>{% endif %}
+                                                        {% if h.Host.scanmalware_date %}<div>Scan date: {{ h.Host.scanmalware_date|date:"Y-m-d" }}</div>{% endif %}
+                                                    </td>
                                                 </tr>
                                             {% endif %}
                                         </tbody>

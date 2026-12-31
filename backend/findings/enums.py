@@ -59,6 +59,17 @@ class HostOS(models.TextChoices):
     OTHER = "Other"
 
 
+class MalwareAnalysisVerdict(models.TextChoices):
+    """Verdict of the malware analysis platforms about a host, ordered from the best to the worst one."""
+
+    NOT_ASSESSED = "NOT_ASSESSED"
+    LEGITIMATE = "LEGITIMATE"
+    LOW_RISK = "LOW_RISK"
+    MODERATE_RISK = "MODERATE_RISK"
+    HIGH_RISK = "HIGH_RISK"
+    MALICIOUS = "MALICIOUS"
+
+
 class PortStatus(models.TextChoices):
     """State of a port, as the port scanners report it.
 

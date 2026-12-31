@@ -119,6 +119,45 @@ export const hostOS = [
   { value: "Other", icon: "i-lucide-server", color: "neutral" },
 ];
 
+export const malwareAnalysisVerdicts = [
+  {
+    value: "MALICIOUS",
+    label: "Malicious",
+    color: "error",
+    icon: "i-lucide-shield-x",
+  },
+  {
+    value: "HIGH_RISK",
+    label: "High Risk",
+    color: "error",
+    icon: "i-lucide-shield-alert",
+  },
+  {
+    value: "MODERATE_RISK",
+    label: "Moderate Risk",
+    color: "warning",
+    icon: "i-lucide-shield-alert",
+  },
+  {
+    value: "LOW_RISK",
+    label: "Low Risk",
+    color: "info",
+    icon: "i-lucide-shield",
+  },
+  {
+    value: "LEGITIMATE",
+    label: "Legitimate",
+    color: "success",
+    icon: "i-lucide-shield-check",
+  },
+  {
+    value: "NOT_ASSESSED",
+    label: "Not Assessed",
+    color: "neutral",
+    icon: "i-lucide-shield-question-mark",
+  },
+];
+
 export const portStatuses = [
   { value: "Open", color: "success", icon: "i-lucide-square-check" },
   { value: "Open - Filtered", color: "warning", icon: "i-lucide-brick-wall" },
