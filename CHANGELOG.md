@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Integration with ScanMalware to know if the websites of the identified hosts were seen serving phishing or malware
+- Integration with ScanMalware to know if the websites of the identified hosts were seen serving phishing or malware (https://github.com/pablosnt/rekono/pull/433)
 
 ## [2.0.1] - 2026-12-06
 

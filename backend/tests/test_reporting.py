@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from functools import cached_property
 
 from django.template.loader import get_template
@@ -243,6 +244,7 @@ class PdfReportTemplateRenderingTest(ApiTest, TestCase):
                     "scanmalware_scam_type": "Credential Phishing",
                     "scanmalware_impersonated_brand": "Example Bank",
                     "scanmalware_link": "https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032",
+                    "scanmalware_date": datetime(2026, 12, 27, 12, tzinfo=timezone.utc),
                 }
             ],
             credentials_fields=[
@@ -348,8 +350,11 @@ class PdfReportTemplateRenderingTest(ApiTest, TestCase):
             '<a href="https://scanmalware.com/result/33a4ad32-03eb-447d-94e9-103c3ff0c032">Malicious</a>', html
         )
         self.assertIn("ScanMalware Analysis", html)
-        self.assertIn("risk score 9/10, Credential Phishing, impersonating Example Bank", html)
-        self.assertIn("Fake login page", html)
+        self.assertIn("<div>Risk score: 9/10</div>", html)
+        self.assertIn("<div>Type: Credential Phishing</div>", html)
+        self.assertIn("<div>Impersonated brand: Example Bank</div>", html)
+        self.assertIn("<div>Scan date: 2026-12-27</div>", html)
+        self.assertNotIn("Fake login page", html)
 
         # Ports
         for port in ports:

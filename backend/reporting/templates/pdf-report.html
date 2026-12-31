@@ -198,8 +198,11 @@
                                                 <tr>
                                                     <th bgcolor="#dc3545" class="white" width="30%">ScanMalware Analysis</th>
                                                     <td width="70%" class="longtext">
-                                                        <a href="{{ h.Host.scanmalware_link }}">{{ h.Host.get_scanmalware_verdict_display }}</a>{% if h.Host.scanmalware_risk_score != None %}, risk score {{ h.Host.scanmalware_risk_score }}/10{% endif %}{% if h.Host.scanmalware_scam_type %}, {{ h.Host.scanmalware_scam_type }}{% endif %}{% if h.Host.scanmalware_impersonated_brand %}, impersonating {{ h.Host.scanmalware_impersonated_brand }}{% endif %}{% if h.Host.scanmalware_date %}, scanned on {{ h.Host.scanmalware_date|date:"Y-m-d" }}{% endif %}
-                                                        {% if h.Host.scanmalware_summary %}<br>{{ h.Host.scanmalware_summary }}{% endif %}
+                                                        <a href="{{ h.Host.scanmalware_link }}">{{ h.Host.get_scanmalware_verdict_display }}</a>
+                                                        {% if h.Host.scanmalware_risk_score != None %}<div>Risk score: {{ h.Host.scanmalware_risk_score }}/10</div>{% endif %}
+                                                        {% if h.Host.scanmalware_scam_type %}<div>Type: {{ h.Host.scanmalware_scam_type }}</div>{% endif %}
+                                                        {% if h.Host.scanmalware_impersonated_brand %}<div>Impersonated brand: {{ h.Host.scanmalware_impersonated_brand }}</div>{% endif %}
+                                                        {% if h.Host.scanmalware_date %}<div>Scan date: {{ h.Host.scanmalware_date|date:"Y-m-d" }}</div>{% endif %}
                                                     </td>
                                                 </tr>
                                             {% endif %}
